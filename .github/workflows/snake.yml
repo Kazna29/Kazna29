@@ -1,0 +1,30 @@
+
+name: Generate Pink Contribution Snake
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Generate pink and lavender snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: Kazna29
+          outputs: |
+            dist/github-contribution-grid-snake.svg?color_snake=%23BA8ACB&color_dots=%23FFF0F6,%23F8D8E8,%23E8B4D8,%23D9B8E8,%23BA8ACB
+
+      - name: Publish snake animation
+        uses: crazy-max/ghaction-github-pages@v3.1.0
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
